@@ -1,6 +1,6 @@
 cask "zoom-oci" do
-  version "7.1.5.4332"
-  sha256 "2c87382c0469185063fa9a3a507fea6be16882ef58c552b112297b52df3e5d18"
+  version "7.2.5.6661"
+  sha256 "5cd7b9f1e6dc7226a44193df23d0664790496e8267f26152b0cbbd5888025444"
 
   # The brew-verified .deb stays in the Caskroom; the launcher bakes it
   # into a debian-based image on first run.
@@ -45,7 +45,7 @@ cask "zoom-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:f71c99cd289c8292e2b63519a54080d05b9690e06dc7c1e7f6bd5a635470abbe" # 7.1.5.4332
+      DIGEST="" # {{version}}
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
