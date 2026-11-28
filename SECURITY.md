@@ -16,7 +16,8 @@ then "Report a vulnerability". Do not open a public issue for anything exploitab
 - Containers run rootless, without the host home directory or host network namespace.
   Only the display socket, GPU and video devices, audio sockets, the dbus session
   socket (for notifications), host font directories (read-only), and a per-app
-  state directory are mounted.
+  state directory are mounted. brave-oci joins the host network namespace only when
+  the user sets `OCI_NATIVE_NETWORK=host`.
 
 ## Known trade-offs
 

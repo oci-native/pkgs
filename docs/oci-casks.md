@@ -93,7 +93,9 @@ The generated script, linked into the brew prefix by the `binary` stanza:
 
 The container gets `--security-opt label=disable` so the socket mounts work on
 SELinux hosts. It does not get the host home directory or the host's network
-namespace. The dbus session socket is mounted (with `DBUS_SESSION_BUS_ADDRESS`
+namespace, except that brave-oci passes `OCI_NATIVE_NETWORK` to `--network` when
+it is set, so `OCI_NATIVE_NETWORK=host` lets the browser reach host dev servers on
+`localhost`. The dbus session socket is mounted (with `DBUS_SESSION_BUS_ADDRESS`
 set), so desktop notifications reach the host; note that dbus EXTERNAL auth only
 works because `--userns=keep-id` keeps the in-container uid equal to the socket
 peer credential.

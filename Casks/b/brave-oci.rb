@@ -197,6 +197,15 @@ cask "brave-oci" do
         fi
       fi
 
+      # OCI_NATIVE_NETWORK=host joins the host's network namespace so
+      # localhost:PORT reaches dev servers on the machine. Off by default:
+      # Brave runs with --no-sandbox, and the container's own namespace is
+      # what keeps web content away from host loopback services and
+      # abstract unix sockets.
+      if [ -n "${OCI_NATIVE_NETWORK:-}" ]; then
+        set -- --network "$OCI_NATIVE_NETWORK" "$@"
+      fi
+
       exec "$ENGINE" run --rm --name "oci-$APP-$$" "$@"
     SCRIPT
     set_permissions "oci/bin/brave-oci", "0755"
@@ -235,6 +244,14 @@ cask "brave-oci" do
     this cask downloaded and verified. Set OCI_NATIVE_REGISTRY to use
     another registry, or OCI_NATIVE_BUILD=1 to always build locally. App
     data lives in ~/.local/share/oci-apps/brave-oci.
+
+    Brave gets its own network namespace, so localhost in the browser is
+    the container. Set OCI_NATIVE_NETWORK=host to share the host's network
+    instead and reach dev servers on localhost:PORT. That also exposes
+    every service bound to the host's loopback, and the host's abstract
+    unix sockets, to web content running without Chromium's sandbox.
+    Rootless docker before 29.5 keeps host networking inside RootlessKit,
+    so localhost there is still not the host's.
 
     Uninstalling the cask leaves the image behind (brew's sandbox cannot
     reach the container storage). Remove it with:
