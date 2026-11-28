@@ -49,8 +49,11 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # master
       - name: Tap this checkout
         run: brew tap oci-native/pkgs "$GITHUB_WORKSPACE" && brew trust oci-native/pkgs
+      # Store the login in the Docker config: cosign reads that file and
+      # skips podman's auth.json whenever it exists, and podman falls
+      # back to it, so the image push and signature upload share a login.
       - name: Log in to registry
-        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | podman login "${REGISTRY%%/*}" -u "${{ secrets.REGISTRY_USER }}" --password-stdin
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | podman login --authfile "$HOME/.docker/config.json" "${REGISTRY%%/*}" -u "${{ secrets.REGISTRY_USER }}" --password-stdin
       - name: Release (push, sign, verify, pin digests)
         env:
           APP: ${{ inputs.app }}
