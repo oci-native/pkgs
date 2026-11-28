@@ -1,6 +1,6 @@
 cask "brave-oci" do
-  version "1.99.55"
-  sha256 "364e954a2ad84d5ba3e0e217a229d5873c4ae7107d15e6120e4207529539c88d"
+  version "1.100.59"
+  sha256 "eff29257c56974a79d74aa8c168d5062557da36c0c82c8c2412de70fdcb17861"
 
   # The brew-verified .deb stays in the Caskroom; the launcher bakes it
   # into a debian-based image on first run.
@@ -58,7 +58,7 @@ cask "brave-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:f5b907fb9ddec507a561007e78b7ff346d42c2fa541b66c81b27a65cffec777f" # 1.99.55
+      DIGEST="" # {{version}}
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
