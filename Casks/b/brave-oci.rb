@@ -134,6 +134,18 @@ cask "brave-oci" do
       if [ -d "$HOME/.fonts" ]; then
         set -- -v "$HOME/.fonts:/data/.fonts:ro" "$@"
       fi
+      # Host download dir over the in-profile one, so saved files show
+      # up on the host. Follow the host's XDG setting (localised or
+      # custom names); an unset entry resolves to $HOME, which must
+      # never be mounted, so fall back to ~/Downloads then.
+      DOWNLOADS=$(xdg-user-dir DOWNLOAD 2>/dev/null || true)
+      DOWNLOADS="${DOWNLOADS%/}"
+      if [ -z "$DOWNLOADS" ] || [ "$DOWNLOADS" = "${HOME%/}" ]; then
+        DOWNLOADS="$HOME/Downloads"
+      fi
+      if [ -d "$DOWNLOADS" ]; then
+        set -- -v "$DOWNLOADS:/data/Downloads" "$@"
+      fi
       if [ "$ENGINE" = podman ]; then
         # keep-groups carries the host's render/video group membership
         # into the container so /dev/dri render nodes stay accessible
