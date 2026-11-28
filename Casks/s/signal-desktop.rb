@@ -1,6 +1,6 @@
 cask "signal-desktop" do
-  version "8.26.0"
-  sha256 "5265d3e3090a9785393c7547f8d720658d04ee717efb5810e01de2221b032b3d"
+  version "8.36.0"
+  sha256 "45381fe0d4872770fbc68e1fadecff1c77549ec91af6d17cee69b8b5859a4a14"
 
   url "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_#{version}_amd64.deb"
   name "Signal"
