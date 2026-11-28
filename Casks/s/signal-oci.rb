@@ -46,7 +46,7 @@ cask "signal-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="" # {{version}}
+      DIGEST="sha256:fe2cb7276eb71115c313d4da872ef354036f394d7c7f51a73a173cb82a67eb14" # 8.36.0
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
