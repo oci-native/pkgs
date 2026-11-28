@@ -51,7 +51,7 @@ cask "obs-oci" do
       TAG=$(printf '%s' "$VERSION" | tr '+' '-')
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="" # {{version}}
+      DIGEST="sha256:41e0dc2c663021097cf47813e0d4696c035f6b0953ddbbb0e35ebaf6c1a94910" # 32.2.2-1
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
