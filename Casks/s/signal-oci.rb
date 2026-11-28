@@ -1,6 +1,6 @@
 cask "signal-oci" do
-  version "8.26.0"
-  sha256 "5265d3e3090a9785393c7547f8d720658d04ee717efb5810e01de2221b032b3d"
+  version "8.36.0"
+  sha256 "45381fe0d4872770fbc68e1fadecff1c77549ec91af6d17cee69b8b5859a4a14"
 
   # The brew-verified .deb stays in the Caskroom; the launcher bakes it
   # into a debian-based image on first run.
@@ -46,7 +46,7 @@ cask "signal-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:4b4571dc7f9e2fdae7bebd0702e6e5c77292cb6155d6feb3cbd2564b33b72cc7" # 8.26.0
+      DIGEST="" # {{version}}
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
