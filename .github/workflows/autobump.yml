@@ -25,8 +25,6 @@ jobs:
     if: github.repository == 'oci-native/pkgs'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container:
-      image: ghcr.io/homebrew/brew:latest
     env:
       HOMEBREW_DEVELOPER: 1
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -35,13 +33,13 @@ jobs:
       HOMEBREW_GIT_COMMITTER_NAME: ${{ github.actor }}
       HOMEBREW_GIT_COMMITTER_EMAIL: ${{ github.actor }}@users.noreply.github.com
     steps:
-      - name: Configure Git user
-        run: |
-          git config --global user.name "${{ github.actor }}"
-          git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+      - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # master
+      - uses: Homebrew/actions/git-user-config@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29 # master
 
       - name: Tap this repository
-        run: brew tap oci-native/pkgs https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/oci-native/pkgs
+        run: |
+          brew tap oci-native/pkgs https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/oci-native/pkgs
+          brew trust oci-native/pkgs
 
       - name: Bump casks
         env:
@@ -51,5 +49,5 @@ jobs:
           if [[ -n "${CASKS-}" ]]; then
             xargs "${BREW_BUMP[@]}" <<<"${CASKS}"
           else
-            "${BREW_BUMP[@]}" --auto --tap=oci-native/pkgs
+            "${BREW_BUMP[@]}" --tap=oci-native/pkgs
           fi
