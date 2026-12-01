@@ -58,7 +58,7 @@ cask "brave-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:f1f9d6135f551682a480e60221a805c9785794b5844f9026f4d8425b20e7611a" # 1.100.59
+      DIGEST="sha256:2bcb22703716cbdfa5991fcc0b8f49ea65bbd5ebe5d2ca5c0c96c5907ff5a376" # 1.100.59
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
