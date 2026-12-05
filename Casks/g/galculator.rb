@@ -41,7 +41,7 @@ cask "galculator" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:fd65dccfa65df97eff889ce76cf453ed52824f8fee28241dd9df3953801a385b" # 2.1.4
+      DIGEST="sha256:bf4dbe778e09651e8dc184f583c0f8ea3e1deb70b7c983bea73c349ec0ca3971" # 2.1.4
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
