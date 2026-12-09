@@ -1,6 +1,6 @@
 cask "brave-oci" do
-  version "1.100.59"
-  sha256 "eff29257c56974a79d74aa8c168d5062557da36c0c82c8c2412de70fdcb17861"
+  version "1.101.63"
+  sha256 "8db33b1a10e22976d1f5fd5f10de43c9b9c8dc45a2de7fcd271e20e6de650396"
 
   # The brew-verified .deb stays in the Caskroom; the launcher bakes it
   # into a debian-based image on first run.
