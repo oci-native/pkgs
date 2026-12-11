@@ -1,6 +1,6 @@
 cask "signal-oci" do
-  version "8.36.0"
-  sha256 "45381fe0d4872770fbc68e1fadecff1c77549ec91af6d17cee69b8b5859a4a14"
+  version "8.38.0"
+  sha256 "77e5c530eff2dc6aa12d88bdf70259a2d526ce56b3b29a7de8e74b3955d63a79"
 
   # The brew-verified .deb stays in the Caskroom; the launcher bakes it
   # into a debian-based image on first run.
