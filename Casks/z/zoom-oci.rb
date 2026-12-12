@@ -45,7 +45,7 @@ cask "zoom-oci" do
       VERSION="{{version}}"
       # Digest of the signed image; the publish workflow rewrites this
       # line after every push (version stays as the side comment).
-      DIGEST="sha256:3a1ba6126fcdcfaabd1a596ae718c60cb6188151651e619e324100740a529c77" # 7.2.5.6661
+      DIGEST="sha256:9ac87dfcb3aca0b11483464980fcb30ab480e8e92ddcfa9d1799a33741ad36e9" # 7.2.5.6661
       STATE="${XDG_DATA_HOME:-$HOME/.local/share}/oci-apps/$APP"
 
       if command -v podman >/dev/null 2>&1; then
