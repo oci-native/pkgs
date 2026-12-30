@@ -21,6 +21,7 @@ brew install --cask oci-native/pkgs/signal-desktop
 
 | Cask | App | Type | Source | Arch |
 | --- | --- | --- | --- | --- |
+| `bloodym` | [Bloodym](https://github.com/gusquadri/bloodym) YouTube Music player | native | AppImage built by this tap | x86_64 |
 | `signal-desktop` | [Signal](https://signal.org/) | native | official apt pool `.deb` | x86_64 |
 | `signal-oci` | [Signal](https://signal.org/) | OCI container | official apt pool `.deb` | x86_64 |
 | `zoom-oci` | [Zoom](https://zoom.us/) | OCI container | official `.deb` from cdn.zoom.us | x86_64 |
@@ -37,7 +38,7 @@ a launcher entry, an icon, and a binary on `PATH`.
 
 Vendors ship Linux desktop apps as `.deb` packages or AppImages. Each cask here turns one
 of those into a normal Homebrew install without touching the system package manager. The
-artifact comes from the official upstream URL and is pinned by `sha256`. For `.deb`
+artifact is pinned by `sha256`. For `.deb`
 payloads, sandboxed `preflight_steps` unpack the archive with `bsdtar`, so the same cask
 works on any distro, Debian or not. The app binary is linked into the Homebrew prefix.
 The `.desktop` entry (with `Exec` rewritten to the brew path) and the icon go under

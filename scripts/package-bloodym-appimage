@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 4 ]]; then
+  echo "Usage: $0 BLOODYM_DEB_STAGE APPIMAGETOOL X86_64_RUNTIME OUTPUT.AppImage" >&2
+  exit 2
+fi
+
+stage=$1
+appimagetool=$(realpath "$2")
+runtime=$(realpath "$3")
+output=$4
+work=$(mktemp -d "$(dirname "$output")/bloodym-appimage.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+appdir=$work/Bloodym.AppDir
+
+mkdir -p "$appdir/usr/lib" "$appdir/usr/share/doc"
+cp -a "$stage/usr/lib/bloodym" "$appdir/usr/lib/"
+cp -a "$stage/usr/share/doc/bloodym" "$appdir/usr/share/doc/"
+# The upstream updater offers a Debian package. Homebrew handles updates here.
+rm "$appdir/usr/lib/bloodym/bin/bloodym-update"
+install -m 644 "$stage/usr/share/applications/bloodym.desktop" "$appdir/bloodym.desktop"
+install -m 644 "$stage/usr/share/icons/hicolor/512x512/apps/bloodym.png" "$appdir/bloodym.png"
+
+cat >"$appdir/AppRun" <<'APP_RUN'
+#!/bin/sh
+app="${APPDIR:-$(dirname "$(readlink -f "$0")")}/usr/lib/bloodym"
+export BLOODYM_FONTS="${BLOODYM_FONTS:-$app/assets/fonts}"
+case "${1:-}" in
+  --tui) shift; exec "$app/bin/bloodym" "$@" ;;
+  *) exec "$app/bin/bloodym-gui" "$@" ;;
+esac
+APP_RUN
+chmod 755 "$appdir/AppRun"
+
+ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$appimagetool" \
+  --no-appstream --runtime-file "$runtime" "$appdir" "$output"
